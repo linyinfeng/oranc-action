@@ -44,7 +44,7 @@ jobs:
         id: generate-key
         run: echo "signing-key=$(nix key generate-secret --key-name "oranc-test")" >> "$GITHUB_OUTPUT"
       - name: Verify
-        uses: gacts/run-and-post-run@v1
+        uses: gacts/run-and-post-run@v2
         with:
           run: echo "do nothing, post action run after oranc's post action"
           post: |
