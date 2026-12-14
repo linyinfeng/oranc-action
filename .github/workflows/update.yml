@@ -1,0 +1,71 @@
+name: "Automated update"
+on:
+  schedule:
+    - cron: "0 16 * * 5"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: automated-update
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    environment: main
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          token: "${{ secrets.PAT_FOR_AUTOMATED_UPDATE }}"
+      - name: Set Node.js 24.x
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.x
+      - uses: pnpm/action-setup@v6
+      - name: Git config
+        run: |
+          git config --global user.email "nano@linyinfeng.com"
+          git config --global user.name "Nano"
+      - name: Update dependencies and rebuild dist
+        run: |
+          pnpm update --latest
+          pnpm install --frozen-lockfile
+          rm -rf dist
+          pnpm run all
+          pnpm run format-check
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "clean, skip..."
+          else
+            git add --all
+            git commit --message "Update dependencies"
+          fi
+      - name: Open update pull request
+        env:
+          GH_TOKEN: ${{ secrets.PAT_FOR_AUTOMATED_UPDATE }}
+        run: |
+          if git diff --quiet origin/main HEAD; then
+            echo "no changes relative to main, skip update PR"
+            exit 0
+          fi
+
+          branch=automated-update
+          previous_head=$(git ls-remote --heads origin "refs/heads/$branch" | cut -f1)
+          git push --force-with-lease="refs/heads/$branch:$previous_head" origin "HEAD:refs/heads/$branch"
+
+          pr=$(gh pr list --repo "$GITHUB_REPOSITORY" --base main --head "$branch" \
+            --state open --json number --jq '.[0].number // empty')
+          if [ -n "$pr" ]; then
+            gh pr edit "$pr" --repo "$GITHUB_REPOSITORY" --add-label "auto update"
+          else
+            gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" \
+              --title "Automated update" --label "auto update" \
+              --body "Update npm dependencies and rebuild dist."
+          fi
