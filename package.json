@@ -7,11 +7,11 @@
   "main": "lib/main.js",
   "scripts": {
     "build": "tsc",
-    "format": "prettier --write '**/*.ts'",
-    "format-check": "prettier --check '**/*.ts'",
-    "lint": "eslint src/**/*.ts",
+    "format": "biome format --write",
+    "format-check": "biome format",
+    "lint": "biome lint",
     "package": "ncc build --source-map --license licenses.txt",
-    "test": "jest --passWithNoTests",
+    "test": "vitest run --passWithNoTests",
     "all": "pnpm run build && pnpm run format && pnpm run lint && pnpm run package && pnpm test"
   },
   "repository": {
@@ -33,21 +33,12 @@
     "xdg-basedir": "^5.1.0"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3.3.7",
-    "@eslint/js": "^10.0.1",
+    "@biomejs/biome": "^2.6.11",
     "@types/node": "^26.6.12",
-    "@typescript-eslint/parser": "^8.75.0",
     "@vercel/ncc": "^0.45.1",
-    "eslint": "^10.17.0",
-    "eslint-plugin-github": "^6.1.2",
-    "eslint-plugin-prettier": "^5.5.7",
-    "globals": "^17.15.0",
-    "jest": "^30.5.2",
-    "js-yaml": "^5.6.0",
-    "prettier": "3.10.2",
-    "ts-jest": "^29.4.15",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.75.0"
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
   },
   "packageManager": "pnpm@12.29.0+sha512-3q6a4pKKUXx0tiL0aCmoYSZcAk2KJvCQDVUaiU8CaVG4w6i/oJzM2hUtNUra4p/eozZn9nrWsZwHlFClI5oocQ=="
 }
