@@ -1,5 +1,3 @@
-/* eslint no-unused-vars: ["error", { "argsIgnorePattern": "^_" }] */
-
 import {
   getInput,
   startGroup,
@@ -11,11 +9,11 @@ import {
 } from '@actions/core'
 import {getExecOutput, exec} from '@actions/exec'
 import {mkdirP} from '@actions/io'
-import {promises as fs} from 'fs'
+import {promises as fs} from 'node:fs'
 import {xdgConfig} from 'xdg-basedir'
 import fetch from 'node-fetch'
 
-export const IsPost = !!process.env['STATE_isPost']
+export const IsPost = !!process.env.STATE_isPost
 
 const dataDirectory = '/tmp/oranc-action'
 const commonNixArgs = ['--experimental-features', 'nix-command flakes']
@@ -47,7 +45,7 @@ const initializeMassQuery = getInput('initializeMassQuery')
 async function setup(): Promise<void> {
   try {
     startGroup('oranc: get oranc instance url')
-    let orancUrlFinal
+    let orancUrlFinal: string
     if (orancServerType === 'docker') {
       const dockerInspectOutput = await getExecOutput('docker', [
         'inspect',
@@ -297,7 +295,8 @@ async function all_store_paths(): Promise<string[]> {
   }
 
   const pathInfoRaw = JSON.parse(pathInfoOutput.stdout) as
-    NixPathInfoDict | NixPathInfo[]
+    | NixPathInfoDict
+    | NixPathInfo[]
 
   if (await is_lix()) {
     // Lix

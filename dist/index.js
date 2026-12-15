@@ -1,6 +1,6 @@
-import './sourcemap-register.cjs';import { createRequire as __WEBPACK_EXTERNAL_createRequire } from "module";
+import './sourcemap-register.cjs';import * as __WEBPACK_EXTERNAL_MODULE_node_fs_75ed2103__ from "node:fs";
+import { createRequire as __WEBPACK_EXTERNAL_createRequire } from "module";
 const __WEBPACK_EXTERNAL_createRequire_require = __WEBPACK_EXTERNAL_createRequire(import.meta.url);
-import { createReadStream as __WEBPACK_EXTERNAL_MODULE_node_fs_75ed2103_createReadStream__, promises as __WEBPACK_EXTERNAL_MODULE_node_fs_75ed2103_promises__ } from "node:fs";
 import "node:path";
 import { EOL as __WEBPACK_EXTERNAL_MODULE_os_EOL__, default as __WEBPACK_EXTERNAL_MODULE_os_default__ } from "os";
 import { randomUUID as __WEBPACK_EXTERNAL_MODULE_crypto_randomUUID__ } from "crypto";
@@ -33250,6 +33250,17 @@ module.exports = {
 
 /***/ },
 
+/***/ 9627
+(module, __unused_webpack_exports, __nccwpck_require__) {
+
+var x = (y) => {
+	var x = {}; __nccwpck_require__.d(x, y); return x
+} 
+var y = (x) => (() => (x))
+module.exports = x({ ["createReadStream"]: () => (__WEBPACK_EXTERNAL_MODULE_node_fs_75ed2103__.createReadStream), ["promises"]: () => (__WEBPACK_EXTERNAL_MODULE_node_fs_75ed2103__.promises) });
+
+/***/ },
+
 /***/ 2613
 (module) {
 
@@ -33593,7 +33604,7 @@ const File = _File
 
 /***/ },
 
-/***/ 9475
+/***/ 5937
 (__unused_webpack___webpack_module__, __webpack_exports__, __nccwpck_require__) {
 
 
@@ -33604,8 +33615,8 @@ __nccwpck_require__.d(__webpack_exports__, {
 
 // UNUSED EXPORTS: Blob, blobFrom, blobFromSync, default, fileFrom, fileFromSync
 
-;// external "node:fs"
-
+// EXTERNAL MODULE: external "node:fs"
+var external_node_fs_ = __nccwpck_require__(9627);
 ;// external "node:path"
 
 // EXTERNAL MODULE: ./node_modules/.pnpm/node-domexception@1.0.0/node_modules/node-domexception/index.js
@@ -33626,7 +33637,7 @@ var fetch_blob = __nccwpck_require__(6880);
 
 
 
-const { stat } = __WEBPACK_EXTERNAL_MODULE_node_fs_75ed2103_promises__
+const { stat } = external_node_fs_.promises
 
 /**
  * @param {string} path filepath on the disk
@@ -33706,7 +33717,7 @@ class BlobDataItem {
     if (mtimeMs > this.lastModified) {
       throw new node_domexception('The requested file could not be read, typically due to permission problems that have occurred after a reference to a file was acquired.', 'NotReadableError')
     }
-    yield * __WEBPACK_EXTERNAL_MODULE_node_fs_75ed2103_createReadStream__(this.#path, {
+    yield * (0,external_node_fs_.createReadStream)(this.#path, {
       start: this.#start,
       end: this.#start + this.size - 1
     })
@@ -37153,6 +37164,8 @@ function getIDToken(aud) {
  */
 
 //# sourceMappingURL=core.js.map
+// EXTERNAL MODULE: external "node:fs"
+var external_node_fs_ = __nccwpck_require__(9627);
 ;// ./node_modules/.pnpm/xdg-basedir@5.1.0/node_modules/xdg-basedir/index.js
 
 
@@ -38916,8 +38929,8 @@ class AbortError extends FetchBaseError {
 	}
 }
 
-// EXTERNAL MODULE: ./node_modules/.pnpm/fetch-blob@3.2.0/node_modules/fetch-blob/from.js + 2 modules
-var from = __nccwpck_require__(9475);
+// EXTERNAL MODULE: ./node_modules/.pnpm/fetch-blob@3.2.0/node_modules/fetch-blob/from.js + 1 modules
+var from = __nccwpck_require__(5937);
 ;// ./node_modules/.pnpm/node-fetch@3.3.2/node_modules/node-fetch/src/index.js
 /**
  * Index.js
@@ -39331,23 +39344,13 @@ function fixResponseChunkedTransferBadEnding(request, errorCallback) {
 }
 
 ;// ./lib/main.js
-/* eslint no-unused-vars: ["error", { "argsIgnorePattern": "^_" }] */
-var main_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
-    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
-    return new (P || (P = Promise))(function (resolve, reject) {
-        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
-        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
-        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-};
 
 
 
 
 
 
-const IsPost = !!process.env['STATE_isPost'];
+const IsPost = !!process.env.STATE_isPost;
 const dataDirectory = '/tmp/oranc-action';
 const commonNixArgs = ['--experimental-features', 'nix-command flakes'];
 // check upstream substituters first cleaner log
@@ -39373,249 +39376,241 @@ const initialize = getInput('initialize');
 const forceInitialize = getInput('forceInitialize');
 const initializePriority = getInput('initializePriority');
 const initializeMassQuery = getInput('initializeMassQuery');
-function setup() {
-    return main_awaiter(this, void 0, void 0, function* () {
-        try {
-            startGroup('oranc: get oranc instance url');
-            let orancUrlFinal;
-            if (orancServerType === 'docker') {
-                const dockerInspectOutput = yield getExecOutput('docker', [
-                    'inspect',
-                    '--format',
-                    '{{range.NetworkSettings.Networks}}{{.IPAddress}}{{end}}',
-                    orancServerContainer
-                ]);
-                if (dockerInspectOutput.exitCode !== 0) {
-                    throw Error('failed to run docker inspect');
-                }
-                const ip = dockerInspectOutput.stdout.trim();
-                orancUrlFinal = `http://${ip}`;
+async function setup() {
+    try {
+        startGroup('oranc: get oranc instance url');
+        let orancUrlFinal;
+        if (orancServerType === 'docker') {
+            const dockerInspectOutput = await getExecOutput('docker', [
+                'inspect',
+                '--format',
+                '{{range.NetworkSettings.Networks}}{{.IPAddress}}{{end}}',
+                orancServerContainer
+            ]);
+            if (dockerInspectOutput.exitCode !== 0) {
+                throw Error('failed to run docker inspect');
             }
-            else if (orancServerType === 'url') {
-                orancUrlFinal = orancServerUrl;
-            }
-            else {
-                throw Error(`invalid orancServerType: '${orancServerType}'`);
-            }
-            setOutput('oranc-url', orancUrlFinal);
-            endGroup();
-            startGroup('oranc: setting up data directory');
-            yield mkdirP(dataDirectory);
-            endGroup();
-            startGroup('oranc: setting up substituters and trusted-public-keys');
-            // get public key
-            const convertOutput = yield getExecOutput('nix', [...commonNixArgs, 'key', 'convert-secret-to-public'], {
-                input: Buffer.from(signingKey)
-            });
-            if (convertOutput.exitCode !== 0) {
-                throw Error('failed to convert singing secret key to public key');
-            }
-            const publicKey = convertOutput.stdout;
-            const substituter = `${orancUrlFinal}/${registry}/${repositoryPart1}/${repositoryPart2}`;
-            setOutput('substituter', substituter);
-            setOutput('public-key', publicKey);
-            const nixConf = `extra-substituters = ${substituter}
+            const ip = dockerInspectOutput.stdout.trim();
+            orancUrlFinal = `http://${ip}`;
+        }
+        else if (orancServerType === 'url') {
+            orancUrlFinal = orancServerUrl;
+        }
+        else {
+            throw Error(`invalid orancServerType: '${orancServerType}'`);
+        }
+        setOutput('oranc-url', orancUrlFinal);
+        endGroup();
+        startGroup('oranc: setting up data directory');
+        await mkdirP(dataDirectory);
+        endGroup();
+        startGroup('oranc: setting up substituters and trusted-public-keys');
+        // get public key
+        const convertOutput = await getExecOutput('nix', [...commonNixArgs, 'key', 'convert-secret-to-public'], {
+            input: Buffer.from(signingKey)
+        });
+        if (convertOutput.exitCode !== 0) {
+            throw Error('failed to convert singing secret key to public key');
+        }
+        const publicKey = convertOutput.stdout;
+        const substituter = `${orancUrlFinal}/${registry}/${repositoryPart1}/${repositoryPart2}`;
+        setOutput('substituter', substituter);
+        setOutput('public-key', publicKey);
+        const nixConf = `extra-substituters = ${substituter}
 extra-trusted-public-keys = ${publicKey}
 `;
-            yield __WEBPACK_EXTERNAL_MODULE_fs_promises__.writeFile(`${dataDirectory}/nix.conf`, nixConf);
-            yield mkdirP(`${xdgConfig}/nix`);
-            yield __WEBPACK_EXTERNAL_MODULE_fs_promises__.appendFile(`${xdgConfig}/nix/nix.conf`, `\n# oranc\ninclude ${dataDirectory}/nix.conf\n`);
-            endGroup();
-            startGroup('oranc: check nix configurations');
-            const showConfigOutput = yield getExecOutput('nix', [
-                ...commonNixArgs,
-                'show-config'
-            ]);
-            if (showConfigOutput.exitCode !== 0) {
-                throw Error('failed to run nix show-config');
+        await external_node_fs_.promises.writeFile(`${dataDirectory}/nix.conf`, nixConf);
+        await mkdirP(`${xdgConfig}/nix`);
+        await external_node_fs_.promises.appendFile(`${xdgConfig}/nix/nix.conf`, `\n# oranc\ninclude ${dataDirectory}/nix.conf\n`);
+        endGroup();
+        startGroup('oranc: check nix configurations');
+        const showConfigOutput = await getExecOutput('nix', [
+            ...commonNixArgs,
+            'show-config'
+        ]);
+        if (showConfigOutput.exitCode !== 0) {
+            throw Error('failed to run nix show-config');
+        }
+        const currentNixConfig = showConfigOutput.stdout;
+        if (!currentNixConfig.includes(substituter) ||
+            !currentNixConfig.includes(publicKey)) {
+            throw Error('failed to setup substituters and trusted-public-keys');
+        }
+        endGroup();
+        startGroup('oranc: install oranc');
+        let cliSubstituters = orancCliSubstituters;
+        if (cliSubstituters === '') {
+            if (registry === 'ghcr.io') {
+                cliSubstituters = `${orancUrlFinal}/ghcr.io/linyinfeng/oranc-cache `;
             }
-            const currentNixConfig = showConfigOutput.stdout;
-            if (!currentNixConfig.includes(substituter) ||
-                !currentNixConfig.includes(publicKey)) {
-                throw Error('failed to setup substituters and trusted-public-keys');
+            cliSubstituters += 'https://linyinfeng.cachix.org';
+        }
+        await exec('nix', [
+            ...commonNixArgs,
+            'build',
+            orancCli,
+            '--out-link',
+            `${dataDirectory}/oranc`,
+            '--extra-substituters',
+            cliSubstituters,
+            '--extra-trusted-public-keys',
+            orancCliPublicKey
+        ]);
+        endGroup();
+        startGroup('oranc: record store-paths-pre-build');
+        const allStorePaths = await all_store_paths();
+        await external_node_fs_.promises.writeFile(`${dataDirectory}/store-paths-pre-build`, JSON.stringify(allStorePaths));
+        endGroup();
+        if (initialize === 'true') {
+            startGroup('oranc: initialize nix-cache-info');
+            let doInitialize = false;
+            if (forceInitialize === 'true') {
+                doInitialize = true;
             }
-            endGroup();
-            startGroup('oranc: install oranc');
-            let cliSubstituters = orancCliSubstituters;
-            if (cliSubstituters === '') {
-                if (registry === 'ghcr.io') {
-                    cliSubstituters = `${orancUrlFinal}/ghcr.io/linyinfeng/oranc-cache `;
+            else {
+                const result = await fetch(`${substituter}/nix-cache-info`);
+                if (result.status === 200) {
+                    doInitialize = false;
                 }
-                cliSubstituters += 'https://linyinfeng.cachix.org';
-            }
-            yield exec('nix', [
-                ...commonNixArgs,
-                'build',
-                orancCli,
-                '--out-link',
-                `${dataDirectory}/oranc`,
-                '--extra-substituters',
-                cliSubstituters,
-                '--extra-trusted-public-keys',
-                orancCliPublicKey
-            ]);
-            endGroup();
-            startGroup('oranc: record store-paths-pre-build');
-            const allStorePaths = yield all_store_paths();
-            yield __WEBPACK_EXTERNAL_MODULE_fs_promises__.writeFile(`${dataDirectory}/store-paths-pre-build`, JSON.stringify(allStorePaths));
-            endGroup();
-            if (initialize === 'true') {
-                startGroup('oranc: initialize nix-cache-info');
-                let doInitialize = false;
-                if (forceInitialize === 'true') {
+                else if (result.status === 404) {
                     doInitialize = true;
                 }
                 else {
-                    const result = yield fetch(`${substituter}/nix-cache-info`);
-                    if (result.status === 200) {
-                        doInitialize = false;
-                    }
-                    else if (result.status === 404) {
-                        doInitialize = true;
-                    }
-                    else {
-                        throw Error(`failed to fetch nix-cache-info: ${result.status} ${result.statusText} ${result.body}`);
-                    }
-                }
-                if (doInitialize) {
-                    const extraArgs = get_oranc_extra_args();
-                    const initializeArgs = ['--priority', initializePriority];
-                    if (initializeMassQuery !== 'true') {
-                        initializeArgs.push('--no-mass-query');
-                    }
-                    const env = oranc_process_env();
-                    yield exec('sudo', // to open nix db
-                    [
-                        ...sudo_preserve_env(env),
-                        `${dataDirectory}/oranc/bin/oranc`,
-                        'push',
-                        '--registry',
-                        registry,
-                        '--repository',
-                        `${repositoryPart1}/${repositoryPart2}`,
-                        '--max-retry',
-                        maxRetry,
-                        ...extraArgs,
-                        'initialize',
-                        ...initializeArgs
-                    ], { env });
+                    throw Error(`failed to fetch nix-cache-info: ${result.status} ${result.statusText} ${result.body}`);
                 }
             }
+            if (doInitialize) {
+                const extraArgs = get_oranc_extra_args();
+                const initializeArgs = ['--priority', initializePriority];
+                if (initializeMassQuery !== 'true') {
+                    initializeArgs.push('--no-mass-query');
+                }
+                const env = oranc_process_env();
+                await exec('sudo', // to open nix db
+                [
+                    ...sudo_preserve_env(env),
+                    `${dataDirectory}/oranc/bin/oranc`,
+                    'push',
+                    '--registry',
+                    registry,
+                    '--repository',
+                    `${repositoryPart1}/${repositoryPart2}`,
+                    '--max-retry',
+                    maxRetry,
+                    ...extraArgs,
+                    'initialize',
+                    ...initializeArgs
+                ], { env });
+            }
         }
-        catch (error) {
-            if (error instanceof Error)
-                setFailed(error.message);
-        }
-    });
+    }
+    catch (error) {
+        if (error instanceof Error)
+            setFailed(error.message);
+    }
 }
-function upload() {
-    return main_awaiter(this, void 0, void 0, function* () {
-        try {
-            startGroup('oranc: get store-paths-pre-build');
-            const storePathsPreBuildContent = yield __WEBPACK_EXTERNAL_MODULE_fs_promises__.readFile(`${dataDirectory}/store-paths-pre-build`);
-            const storePathsPreBuild = JSON.parse(storePathsPreBuildContent.toString());
-            if (!Array.isArray(storePathsPreBuild)) {
-                throw Error('invalid store-paths-pre-build file');
-            }
-            const storePathsPreBuildSet = new Set(storePathsPreBuild);
-            endGroup();
-            startGroup('oranc: get store paths to push');
-            info(`begin getting all store paths...`);
-            let begin = performance.now();
-            const AllStorePaths = yield all_store_paths();
-            let end = performance.now();
-            info(`took ${end - begin} ms.`);
-            info(`begin calculating paths for pushing...`);
-            begin = performance.now();
-            const storePaths = AllStorePaths.filter(p => !storePathsPreBuildSet.has(p));
-            end = performance.now();
-            info(`took ${end - begin} ms.`);
-            endGroup();
-            startGroup('oranc: push store paths');
-            const extraArgs = get_oranc_extra_args();
-            const env = oranc_process_env();
-            info(`begin coping...`);
-            begin = performance.now();
-            yield exec('sudo', // to open nix db
-            [
-                ...sudo_preserve_env(env),
-                `${dataDirectory}/oranc/bin/oranc`,
-                'push',
-                '--no-closure',
-                '--registry',
-                registry,
-                '--repository',
-                `${repositoryPart1}/${repositoryPart2}`,
-                '--parallel',
-                parallel,
-                '--max-retry',
-                maxRetry,
-                '--zstd-level',
-                zstdLevel,
-                ...extraArgs
-            ], {
-                env,
-                input: Buffer.from(storePaths.join('\n'))
-            });
-            end = performance.now();
-            info(`copying took ${end - begin} ms`);
-            endGroup();
+async function upload() {
+    try {
+        startGroup('oranc: get store-paths-pre-build');
+        const storePathsPreBuildContent = await external_node_fs_.promises.readFile(`${dataDirectory}/store-paths-pre-build`);
+        const storePathsPreBuild = JSON.parse(storePathsPreBuildContent.toString());
+        if (!Array.isArray(storePathsPreBuild)) {
+            throw Error('invalid store-paths-pre-build file');
         }
-        catch (error) {
-            if (error instanceof Error)
-                setFailed(error.message);
-        }
-    });
+        const storePathsPreBuildSet = new Set(storePathsPreBuild);
+        endGroup();
+        startGroup('oranc: get store paths to push');
+        info(`begin getting all store paths...`);
+        let begin = performance.now();
+        const AllStorePaths = await all_store_paths();
+        let end = performance.now();
+        info(`took ${end - begin} ms.`);
+        info(`begin calculating paths for pushing...`);
+        begin = performance.now();
+        const storePaths = AllStorePaths.filter(p => !storePathsPreBuildSet.has(p));
+        end = performance.now();
+        info(`took ${end - begin} ms.`);
+        endGroup();
+        startGroup('oranc: push store paths');
+        const extraArgs = get_oranc_extra_args();
+        const env = oranc_process_env();
+        info(`begin coping...`);
+        begin = performance.now();
+        await exec('sudo', // to open nix db
+        [
+            ...sudo_preserve_env(env),
+            `${dataDirectory}/oranc/bin/oranc`,
+            'push',
+            '--no-closure',
+            '--registry',
+            registry,
+            '--repository',
+            `${repositoryPart1}/${repositoryPart2}`,
+            '--parallel',
+            parallel,
+            '--max-retry',
+            maxRetry,
+            '--zstd-level',
+            zstdLevel,
+            ...extraArgs
+        ], {
+            env,
+            input: Buffer.from(storePaths.join('\n'))
+        });
+        end = performance.now();
+        info(`copying took ${end - begin} ms`);
+        endGroup();
+    }
+    catch (error) {
+        if (error instanceof Error)
+            setFailed(error.message);
+    }
 }
 function should_include_store_path(path_info) {
     // Lix can omit the deriver field instead of outputting "deriver": null
     return path_info.deriver !== null && path_info.deriver !== undefined;
 }
 let cachedIsLix;
-function is_lix() {
-    return main_awaiter(this, void 0, void 0, function* () {
-        if (cachedIsLix !== undefined) {
-            return cachedIsLix;
-        }
-        const versionOutput = yield getExecOutput('nix', ['--version']);
-        if (versionOutput.exitCode !== 0) {
-            throw Error('failed to run nix --version');
-        }
-        cachedIsLix = versionOutput.stdout.includes('Lix');
+async function is_lix() {
+    if (cachedIsLix !== undefined) {
         return cachedIsLix;
-    });
+    }
+    const versionOutput = await getExecOutput('nix', ['--version']);
+    if (versionOutput.exitCode !== 0) {
+        throw Error('failed to run nix --version');
+    }
+    cachedIsLix = versionOutput.stdout.includes('Lix');
+    return cachedIsLix;
 }
-function all_store_paths() {
-    return main_awaiter(this, void 0, void 0, function* () {
-        const pathInfoOutput = yield getExecOutput('nix', [
-            ...commonNixArgs,
-            'path-info',
-            '--all',
-            '--json'
-        ]);
-        if (pathInfoOutput.exitCode !== 0) {
-            throw Error('failed to run nix path-info --all --json');
+async function all_store_paths() {
+    const pathInfoOutput = await getExecOutput('nix', [
+        ...commonNixArgs,
+        'path-info',
+        '--all',
+        '--json'
+    ]);
+    if (pathInfoOutput.exitCode !== 0) {
+        throw Error('failed to run nix path-info --all --json');
+    }
+    const pathInfoRaw = JSON.parse(pathInfoOutput.stdout);
+    if (await is_lix()) {
+        // Lix
+        if (!Array.isArray(pathInfoRaw)) {
+            throw Error('invalid Lix path-info output: expected top-level array');
         }
-        const pathInfoRaw = JSON.parse(pathInfoOutput.stdout);
-        if (yield is_lix()) {
-            // Lix
-            if (!Array.isArray(pathInfoRaw)) {
-                throw Error('invalid Lix path-info output: expected top-level array');
-            }
-            return pathInfoRaw
-                .filter(should_include_store_path)
-                .map(path_info => path_info.path);
+        return pathInfoRaw
+            .filter(should_include_store_path)
+            .map(path_info => path_info.path);
+    }
+    else {
+        // Cpp Nix
+        if (Array.isArray(pathInfoRaw)) {
+            throw Error('invalid Nix path-info output: expected keyed object');
         }
-        else {
-            // Cpp Nix
-            if (Array.isArray(pathInfoRaw)) {
-                throw Error('invalid Nix path-info output: expected keyed object');
-            }
-            return Object.entries(pathInfoRaw)
-                .filter(([_path, path_info]) => should_include_store_path(path_info))
-                .map(([path, _path_info]) => path);
-        }
-    });
+        return Object.entries(pathInfoRaw)
+            .filter(([_path, path_info]) => should_include_store_path(path_info))
+            .map(([path, _path_info]) => path);
+    }
 }
 function get_credentials() {
     let credentials = {};
@@ -39636,7 +39631,12 @@ function oranc_process_env() {
             inherited[name] = value;
         }
     }
-    return Object.assign(Object.assign(Object.assign({}, inherited), { RUST_LOG: orancLog, ORANC_SIGNING_KEY: signingKey }), get_credentials());
+    return {
+        ...inherited,
+        RUST_LOG: orancLog,
+        ORANC_SIGNING_KEY: signingKey,
+        ...get_credentials()
+    };
 }
 // sudo-rs, the default on Ubuntu 26.04, drops `-E` with a warning, so name the
 // variables instead: `--preserve-env=list` is understood by both sudo
