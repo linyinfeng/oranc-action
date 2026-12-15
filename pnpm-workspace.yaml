@@ -1,6 +1,1 @@
 minimumReleaseAge: 1440
-
-update:
-  ignoreDeps:
-    # TODO: remove once typescript-eslint and ts-jest support TypeScript 7
-    - typescript
